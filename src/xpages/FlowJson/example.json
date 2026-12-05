@@ -1,0 +1,91 @@
+{
+    "id": "FLOW_CONDITION_SIMPLE",
+    "type": "flow",
+    "name": "简单条件标准",
+    "params": [
+      {
+        "name": "flowBirthday",
+        "type": "String"
+      }
+    ],
+    "results": [
+      {
+        "name": "flowMessage",
+        "type": "String"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "FLOW_BIRTHDAY",
+        "type": "event",
+        "name": "生日识别",
+        "reference": "FLOW_BIRTHDAY",
+        "params": [
+          {
+            "name": "birthdayInput",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "name": "birthdayType",
+            "type": "Integer"
+          }
+        ]
+      },
+      {
+        "id": "FLOW_CONDITION_CHILD",
+        "type": "event",
+        "name": "输出小孩",
+        "reference": "FLOW_CONDITION_CHILD",
+        "params": [],
+        "results": [
+          {
+            "name": "childMessage",
+            "type": "String",                 "aliases": [
+              "flowMessage"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FLOW_CONDITION_OLD",
+        "type": "event",
+        "name": "输出成年人",
+        "reference": "FLOW_CONDITION_OLD",
+        "params": [],
+        "results": [
+          {
+            "name": "adultMessage",
+            "type": "String",                 "aliases": [
+              "flowMessage"
+            ]
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "source": "start",
+        "target": "FLOW_BIRTHDAY"
+      },
+      {
+        "source": "FLOW_BIRTHDAY",
+        "target": "FLOW_CONDITION_OLD",
+        "condition": "birthdayType==1"
+      },
+      {
+        "source": "FLOW_BIRTHDAY",
+        "target": "FLOW_CONDITION_CHILD",
+        "condition": "birthdayType==0"
+      },
+      {
+        "source": "FLOW_CONDITION_CHILD",
+        "target": "end"
+      },
+      {
+        "source": "FLOW_CONDITION_OLD",
+        "target": "end"
+      }
+    ]
+  }

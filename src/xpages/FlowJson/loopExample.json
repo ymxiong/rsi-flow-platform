@@ -1,0 +1,97 @@
+{
+    "id":  "FLOW_CONDITION_LOOP",
+    "type":  "flow",
+    "name":  "条件循环示例",
+    "params":  [
+                   {
+                       "name":  "flowInitialCount",
+                       "type":  "Integer"
+                   }
+               ],
+    "results":  [
+                    {
+                        "name":  "flowFinalMessage",
+                        "type":  "String"
+                    }
+                ],
+    "nodes":  [
+                  {
+                      "id":  "CHECK_COUNT",
+                      "type":  "event",
+                      "name":  "检查循环条件",
+                      "reference":  "CHECK_COUNT",
+                      "params":  [
+                                     {
+                                         "name":  "checkCountInput",
+                                         "type":  "Integer"
+                                     }
+                                 ],
+                      "results":  [
+                                      {
+                                          "name":  "checkedCount",
+                                          "type":  "Integer"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "INCREMENT_COUNT",
+                      "type":  "event",
+                      "name":  "执行并递增",
+                      "reference":  "INCREMENT_COUNT",
+                      "params":  [
+                                     {
+                                         "name":  "incrementCountInput",
+                                         "type":  "Integer"
+                                     }
+                                 ],
+                      "results":  [
+                                      {
+                                          "name":  "incrementedCount",
+                                          "type":  "Integer"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "OUTPUT_RESULT",
+                      "type":  "event",
+                      "name":  "输出结果",
+                      "reference":  "OUTPUT_RESULT",
+                      "params":  [
+                                     {
+                                         "name":  "outputCountInput",
+                                         "type":  "Integer"
+                                     }
+                                 ],
+                      "results":  [
+                                      {
+                                          "name":  "outputMessage",
+                                          "type":  "String"
+                                      }
+                                  ]
+                  }
+              ],
+    "routes":  [
+                   {
+                       "source":  "start",
+                       "target":  "CHECK_COUNT"
+                   },
+                   {
+                       "source":  "CHECK_COUNT",
+                       "target":  "INCREMENT_COUNT",
+                       "condition":  "checkedCount\u003c3"
+                   },
+                   {
+                       "source":  "INCREMENT_COUNT",
+                       "target":  "CHECK_COUNT"
+                   },
+                   {
+                       "source":  "CHECK_COUNT",
+                       "target":  "OUTPUT_RESULT",
+                       "condition":  "checkedCount\u003e=3"
+                   },
+                   {
+                       "source":  "OUTPUT_RESULT",
+                       "target":  "end"
+                   }
+               ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "FLOW_MATH_CALC_0",
+  "type": "flow",
+  "name": "InfiniteBench Math Calc #0：Regex 加减 Concat 循环",
+  "description": "FLOW_CONCAT 的 expression 出参以 finalExpression 别名连接 FLOW_PARSE_INT 的同名入参；此处 FLOW_PARSE_INT 是待接入的转换 Skill，页面只绘图不执行。",
+  "params": [
+    {
+      "name": "expression",
+      "type": "String"
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "Integer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "PARSE_OPERATION",
+      "type": "event",
+      "name": "提取首个运算",
+      "reference": "FLOW_REGEX",
+      "params": [
+        {
+          "name": "expression",
+          "type": "String"
+        }
+      ],
+      "results": [
+        {
+          "name": "left",
+          "type": "Integer"
+        },
+        {
+          "name": "right",
+          "type": "Integer"
+        },
+        {
+          "name": "operator",
+          "type": "String"
+        },
+        {
+          "name": "restExpression",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "id": "DO_ADD",
+      "type": "event",
+      "name": "执行加法",
+      "reference": "FLOW_ADD",
+      "params": [
+        {
+          "name": "left",
+          "type": "Integer"
+        },
+        {
+          "name": "right",
+          "type": "Integer"
+        }
+      ],
+      "results": [
+        {
+          "name": "value",
+          "type": "Integer"
+        }
+      ]
+    },
+    {
+      "id": "DO_SUB",
+      "type": "event",
+      "name": "执行减法",
+      "reference": "FLOW_SUB",
+      "params": [
+        {
+          "name": "left",
+          "type": "Integer"
+        },
+        {
+          "name": "right",
+          "type": "Integer"
+        }
+      ],
+      "results": [
+        {
+          "name": "value",
+          "type": "Integer"
+        }
+      ]
+    },
+    {
+      "id": "FLOW_CONCAT_NODE",
+      "type": "event",
+      "name": "拼接剩余算式",
+      "reference": "FLOW_CONCAT",
+      "params": [
+        {
+          "name": "restExpression",
+          "type": "String"
+        },
+        {
+          "name": "value",
+          "type": "Integer"
+        }
+      ],
+      "results": [
+        {
+          "name": "expression",
+          "type": "String",
+          "aliases": ["finalExpression"]
+        }
+      ]
+    },
+    {
+      "id": "PARSE_FINAL_RESULT",
+      "type": "event",
+      "name": "最终结果转整数",
+      "reference": "FLOW_PARSE_INT",
+      "params": [
+        {
+          "name": "finalExpression",
+          "type": "String"
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "Integer"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "PARSE_OPERATION"
+    },
+    {
+      "source": "PARSE_OPERATION",
+      "target": "DO_ADD",
+      "condition": "operator=='+'"
+    },
+    {
+      "source": "PARSE_OPERATION",
+      "target": "DO_SUB",
+      "condition": "operator=='-'"
+    },
+    {
+      "source": "PARSE_OPERATION",
+      "target": "FLOW_CONCAT_NODE"
+    },
+    {
+      "source": "DO_ADD",
+      "target": "FLOW_CONCAT_NODE"
+    },
+    {
+      "source": "DO_SUB",
+      "target": "FLOW_CONCAT_NODE"
+    },
+    {
+      "source": "FLOW_CONCAT_NODE",
+      "target": "PARSE_OPERATION",
+      "condition": "restExpression!=''"
+    },
+    {
+      "source": "FLOW_CONCAT_NODE",
+      "target": "PARSE_FINAL_RESULT",
+      "condition": "restExpression==''"
+    },
+    {
+      "source": "PARSE_FINAL_RESULT",
+      "target": "end"
+    }
+  ]
+}

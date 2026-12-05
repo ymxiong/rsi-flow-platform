@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import LoginWrapper from "@/src/xpages/Login/wrapper";
+import Workspace from '@/src/xpages/Workspace';
 
-export default function Login() {
-  return (
-    <Suspense fallback={null}>
-      <LoginWrapper />
-    </Suspense>
-  );
+export default function Home() {
+  return <Workspace />;
 }
